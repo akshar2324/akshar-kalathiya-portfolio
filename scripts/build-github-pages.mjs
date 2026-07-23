@@ -34,6 +34,9 @@ if (existsSync("public/og.svg")) {
 if (existsSync("public/favicon.svg")) {
   await cp("public/favicon.svg", `${outDir}/favicon.svg`);
 }
+if (existsSync("public/resume.pdf")) {
+  await cp("public/resume.pdf", `${outDir}/resume.pdf`);
+}
 
 const projectCards = projects.map(([title, description, category, image]) => `
   <article class="card project" data-category="${category}">
