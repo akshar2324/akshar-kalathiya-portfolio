@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#030404"/>
+  <circle cx="930" cy="170" r="240" fill="#00c896" opacity=".13"/>
+  <rect x="72" y="76" width="1056" height="478" rx="26" fill="#111817" stroke="#00c896" stroke-opacity=".42"/>
+  <text x="112" y="210" fill="#00c896" font-family="Arial" font-size="30" font-weight="700">Software Engineer</text>
+  <text x="112" y="302" fill="#ffffff" font-family="Arial" font-size="78" font-weight="800">Akshar Kalathiya</text>
+  <text x="112" y="374" fill="#9aa6a2" font-family="Arial" font-size="34">AI • Embedded Systems • Android • Backend</text>
+  <rect x="112" y="430" width="238" height="54" rx="10" fill="#00c896"/>
+  <text x="142" y="466" fill="#001713" font-family="Arial" font-size="22" font-weight="700">View Portfolio</text>
+</svg>
