@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { FormEvent, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
@@ -29,6 +29,28 @@ const fadeUp = {
   viewport: { once: true, margin: "-80px" },
   transition: { duration: 0.65, ease: "easeOut" },
 };
+
+const navItems = ["About", "Skills", "Projects", "GitHub", "Contact"];
+
+function useScrollReveal() {
+  useEffect(() => {
+    const sections = Array.from(document.querySelectorAll<HTMLElement>(".reveal"));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("reveal-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -10% 0px" },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+}
 
 function AnimatedField() {
   const points = useMemo(() => {
@@ -69,9 +91,39 @@ function ThreeBackground() {
 export default function PortfolioApp() {
   const [filter, setFilter] = useState("All");
   const [search, setSearch] = useState("");
+  const [activeSection, setActiveSection] = useState("about");
+  const [showBackTop, setShowBackTop] = useState(false);
   const { profile, summary, loading } = useGithub(owner.githubUsername);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24 });
+
+  useScrollReveal();
+
+  useEffect(() => {
+    const sectionIds = navItems.map((item) => item.toLowerCase());
+
+    function handleScroll() {
+      setShowBackTop(window.scrollY > window.innerHeight * 0.8);
+
+      const current = sectionIds.findLast((id) => {
+        const section = document.getElementById(id);
+        return section ? section.offsetTop <= window.scrollY + 140 : false;
+      });
+
+      if (current) {
+        setActiveSection(current);
+      }
+    }
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
+  }, [navItems]);
 
   const filteredProjects = projects.filter((project) => {
     const matchesFilter = filter === "All" || project.category === filter;
@@ -100,13 +152,16 @@ export default function PortfolioApp() {
       <nav className="nav">
         <a href="#home" className="brand">AK.</a>
         <div className="nav-links">
-          {["About", "Skills", "Projects", "GitHub", "Contact"].map((item) => (
-            <a key={item} href={`#${item.toLowerCase()}`}>{item}</a>
-          ))}
+          {navItems.map((item) => {
+            const id = item.toLowerCase();
+            return (
+              <a className={activeSection === id ? "active" : ""} key={item} href={`#${id}`}>{item}</a>
+            );
+          })}
         </div>
       </nav>
 
-      <section id="home" className="hero section">
+      <section id="home" className="hero section reveal">
         <motion.div {...fadeUp} className="hero-copy">
           <span className="eyebrow">Hello, I&apos;m</span>
           <h1>{owner.name}</h1>
@@ -133,7 +188,7 @@ export default function PortfolioApp() {
         </motion.div>
       </section>
 
-      <section id="about" className="section split">
+      <section id="about" className="section split reveal">
         <motion.div {...fadeUp}>
           <span className="eyebrow">About</span>
           <h2>Engineer for systems where software meets the physical world.</h2>
@@ -156,7 +211,7 @@ export default function PortfolioApp() {
         </motion.div>
       </section>
 
-      <section id="skills" className="section">
+      <section id="skills" className="section reveal">
         <motion.div {...fadeUp} className="section-head">
           <span className="eyebrow">Skills</span>
           <h2>Depth across product, platform, and infrastructure.</h2>
@@ -181,7 +236,7 @@ export default function PortfolioApp() {
         </motion.div>
       </section>
 
-      <section id="projects" className="section">
+      <section id="projects" className="section reveal">
         <motion.div {...fadeUp} className="section-head">
           <span className="eyebrow">Projects</span>
           <h2>Industrial-grade software, AI, and embedded products.</h2>
@@ -210,7 +265,7 @@ export default function PortfolioApp() {
         </div>
       </section>
 
-      <section id="github" className="section github-section">
+      <section id="github" className="section github-section reveal">
         <motion.div {...fadeUp} className="section-head">
           <span className="eyebrow">GitHub Sync</span>
           <h2>Live repository signal with resilient fallbacks.</h2>
@@ -233,7 +288,7 @@ export default function PortfolioApp() {
         </div>
       </section>
 
-      <section id="contact" className="section contact">
+      <section id="contact" className="section contact reveal">
         <motion.div {...fadeUp}>
           <span className="eyebrow">Contact</span>
           <h2>Let&apos;s build something precise, useful, and production-ready.</h2>
@@ -254,7 +309,7 @@ export default function PortfolioApp() {
 
       <footer>
         <span>Designed & Developed by Akshar Kalathiya</span>
-        <a className="back-top" href="#home" aria-label="Back to top"><FaArrowUp /></a>
+        <a className={`back-top ${showBackTop ? "back-top-visible" : ""}`} href="#home" aria-label="Back to top"><FaArrowUp /></a>
       </footer>
     </main>
   );

@@ -101,10 +101,50 @@ textarea {
   color: white;
 }
 
+.nav-links a {
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.nav-links a::after {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.45rem;
+  height: 2px;
+  content: "";
+  background: var(--emerald);
+  border-radius: 999px;
+  box-shadow: 0 0 18px var(--emerald);
+  opacity: 0;
+  transform: scaleX(0.4);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.nav-links a.active {
+  color: white;
+}
+
+.nav-links a.active::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
 .section {
   width: min(1180px, calc(100% - 2rem));
   margin: 0 auto;
   padding: clamp(4.2rem, 8vw, 7rem) 0;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .hero {
@@ -317,7 +357,7 @@ h3 {
 .skills-grid,
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 1rem;
 }
 
@@ -363,7 +403,7 @@ h3 {
 
 .tech-grid {
   display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
   gap: 0.7rem;
 }
 
@@ -433,16 +473,23 @@ h3 {
 .project-tools .active {
   background: rgba(0, 200, 150, 0.16);
   border-color: rgba(0, 200, 150, 0.6);
+  box-shadow: 0 0 18px rgba(0, 200, 150, 0.55);
   color: white;
 }
 
 .project-card {
   overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .project-card:hover {
   transform: translateY(-4px);
   border-color: rgba(0, 200, 150, 0.45);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.48), 0 0 26px rgba(0, 200, 150, 0.16);
+}
+
+.project-card:hover img {
+  transform: scale(1.04);
 }
 
 .project-card img {
@@ -450,6 +497,7 @@ h3 {
   aspect-ratio: 16 / 10;
   object-fit: cover;
   display: block;
+  transition: transform 0.4s ease;
 }
 
 .project-body {
@@ -574,6 +622,16 @@ footer {
   border-radius: 8px;
   color: #001713;
   background: var(--emerald);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  transform: translateY(0.4rem);
+}
+
+.back-top-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
 }
 
 @media (max-width: 900px) {
@@ -582,16 +640,6 @@ footer {
   .github-section,
   .contact {
     grid-template-columns: 1fr;
-  }
-
-  .timeline,
-  .skills-grid,
-  .projects-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .tech-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .section-head,
@@ -616,10 +664,6 @@ footer {
     width: min(100% - 1rem, 1180px);
   }
 
-  .timeline,
-  .skills-grid,
-  .projects-grid,
-  .tech-grid,
   .metric-grid,
   .github-grid {
     grid-template-columns: 1fr;
