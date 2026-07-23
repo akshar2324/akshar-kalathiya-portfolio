@@ -17,9 +17,9 @@ export const owner = {
     "Software Engineer | Android Developer | Python Developer | AI & Embedded Systems Engineer",
   email: "hello@aksharkalathiya.dev",
   location: "India",
-  githubUsername: "akshar-kalathiya",
-  githubUrl: "https://github.com/",
-  linkedinUrl: "https://www.linkedin.com/",
+  githubUsername: "akshar2324",
+  githubUrl: "https://github.com/akshar2324",
+  linkedinUrl: "https://www.linkedin.com/in/akshar-kalathiya-884401281",
   resumeUrl: "/resume.pdf",
 };
 
@@ -65,6 +65,7 @@ export const projects: Project[] = [
     features: ["Image capture", "Hardware integration", "Embedded Linux", "AI processing"],
     tech: ["Raspberry Pi", "Python", "Camera", "AI"],
     image: "/projects/trusure-mega.svg",
+    repo: "https://github.com/akshar2324/trusure-mega",
   },
   {
     title: "Trusure Median",
